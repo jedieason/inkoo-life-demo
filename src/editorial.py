@@ -93,6 +93,21 @@ EN = dict(
     email="Email the team",
     back_to_top="Back to top",
     close="Close",
+    nav_terms="Terms & Conditions",
+    legal_kicker="Legal",
+    terms_title="Terms and Conditions — Inkoo Life",
+    terms_description="Terms and conditions governing the use of the Inkoo Life website, products, and services by Dovery.",
+    terms_heading="Terms and Conditions",
+    terms_updated="Last updated: [Date]",
+    terms_intro="This page is a placeholder for the Inkoo Life Terms and Conditions. Replace the sections below with your final legal copy, or duplicate this page for additional legal documents.",
+    terms_sections=[
+        ("1. Overview", "Add your general terms, scope of agreement, and company details here."),
+        ("2. Use of Products & Services", "Add terms covering website access, Inkoo Life hardware, and the Inkoo App here."),
+        ("3. Orders, Shipping & Returns", "Add terms covering pricing, payment, delivery, warranty, and return policies here."),
+        ("4. Intellectual Property", "Add ownership and licensing terms for Inkoo Life trademarks, software, and content here."),
+        ("5. Limitation of Liability", "Add disclaimers and liability limitations here."),
+        ("6. Contact", "For questions regarding these terms, contact info@dovery.com."),
+    ],
 )
 
 ZH = dict(
@@ -186,6 +201,21 @@ ZH = dict(
     email="寄信給團隊",
     back_to_top="回到頂端",
     close="關閉",
+    nav_terms="條款與細則",
+    legal_kicker="法律聲明",
+    terms_title="條款與細則｜Inkoo Life",
+    terms_description="規範使用 Dovery 旗下 Inkoo Life 網站、產品與相關服務之條款與細則。",
+    terms_heading="條款與細則",
+    terms_updated="最後更新日期：[日期]",
+    terms_intro="本頁面為 Inkoo Life 條款與細則之預留版面。您可直接替換下方各節內容，或複製此頁面以建立其他法律文件。",
+    terms_sections=[
+        ("一、總則", "請於此處填寫本條款之適用範圍與公司基本資訊。"),
+        ("二、產品與服務使用規範", "請於此處填寫網站瀏覽、Inkoo Life 硬體與 Inkoo App 之使用條款。"),
+        ("三、訂購、配送與退換貨", "請於此處填寫價格、付款、配送、保固與退換貨政策。"),
+        ("四、智慧財產權", "請於此處填寫 Inkoo Life 商標、軟體與內容之權利歸屬。"),
+        ("五、責任限制", "請於此處填寫免責聲明與責任限制條款。"),
+        ("六、聯絡我們", "如對本條款有任何疑問，請聯繫 info@dovery.com。"),
+    ],
 )
 
 FR = dict(
@@ -279,6 +309,21 @@ FR = dict(
     email="Écrire à l'équipe",
     back_to_top="Haut de page",
     close="Fermer",
+    nav_terms="Conditions générales",
+    legal_kicker="Mentions légales",
+    terms_title="Conditions générales — Inkoo Life",
+    terms_description="Conditions générales régissant l'utilisation du site, des produits et des services Inkoo Life par Dovery.",
+    terms_heading="Conditions générales",
+    terms_updated="Dernière mise à jour : [Date]",
+    terms_intro="Cette page sert de modèle pour les conditions générales d'Inkoo Life. Remplacez les sections ci-dessous par votre texte définitif ou dupliquez cette page pour vos autres documents légaux.",
+    terms_sections=[
+        ("1. Objet", "Ajoutez ici les dispositions générales et les informations relatives à la société."),
+        ("2. Utilisation des produits et services", "Ajoutez ici les conditions relatives au site web, au matériel Inkoo Life et à l'application Inkoo."),
+        ("3. Commandes, livraison et retours", "Ajoutez ici les conditions de tarification, paiement, livraison, garantie et retours."),
+        ("4. Propriété intellectuelle", "Ajoutez ici les droits relatifs aux marques, logiciels et contenus Inkoo Life."),
+        ("5. Limitation de responsabilité", "Ajoutez ici les clauses de non-responsabilité et de limitation de responsabilité."),
+        ("6. Contact", "Pour toute question relative à ces conditions, écrivez à info@dovery.com."),
+    ],
 )
 
 ES = dict(
@@ -372,4 +417,19 @@ ES = dict(
     email="Escribir al equipo",
     back_to_top="Volver arriba",
     close="Cerrar",
+    nav_terms="Términos y condiciones",
+    legal_kicker="Legal",
+    terms_title="Términos y condiciones — Inkoo Life",
+    terms_description="Términos y condiciones que rigen el uso del sitio web, los productos y los servicios de Inkoo Life por Dovery.",
+    terms_heading="Términos y condiciones",
+    terms_updated="Última actualización: [Fecha]",
+    terms_intro="Esta página es una plantilla para los Términos y condiciones de Inkoo Life. Sustituye las secciones siguientes por tu texto legal definitivo o duplica esta página para otros documentos legales.",
+    terms_sections=[
+        ("1. Disposiciones generales", "Añade aquí el alcance del acuerdo y los datos de la empresa."),
+        ("2. Uso de productos y servicios", "Añade aquí los términos sobre el sitio web, el hardware de Inkoo Life y la app Inkoo."),
+        ("3. Pedidos, envíos y devoluciones", "Añade aquí las condiciones de precios, pago, envío, garantía y devoluciones."),
+        ("4. Propiedad intelectual", "Añade aquí los términos sobre marcas, software y contenidos de Inkoo Life."),
+        ("5. Limitación de responsabilidad", "Añade aquí las exenciones y limitaciones de responsabilidad."),
+        ("6. Contacto", "Si tienes consultas sobre estos términos, escribe a info@dovery.com."),
+    ],
 )

@@ -398,6 +398,80 @@ body:has(.media-dialog[open]) { overflow: hidden; }
 .media-dialog img.is-loading { opacity: 0; }
 .media-dialog p { margin-top: .65rem; font-size: .91rem; color: var(--muted); }
 
+.legal-page {
+  padding-block: clamp(3rem, 6.5vw, 6.5rem) clamp(4rem, 8vw, 7.5rem);
+  max-width: 56rem;
+}
+.legal-head {
+  padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+}
+.legal-title {
+  margin-top: .85rem;
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem);
+  font-weight: 300;
+  line-height: 1.02;
+}
+.legal-meta {
+  margin-top: 1.1rem;
+  color: var(--quiet);
+  font-size: .84rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.legal-intro {
+  margin-top: 1.25rem;
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.68;
+}
+.legal-body {
+  display: grid;
+  gap: clamp(1.85rem, 3.2vw, 2.75rem);
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+}
+.legal-section {
+  padding-bottom: clamp(1.6rem, 2.8vw, 2.35rem);
+  border-bottom: 1px solid var(--rule);
+}
+.legal-section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.legal-section h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.18;
+  margin-bottom: .85rem;
+}
+.legal-section p {
+  color: var(--muted);
+  max-width: 46rem;
+  line-height: 1.75;
+}
+.legal-section p + p {
+  margin-top: .85rem;
+}
+.legal-section ul {
+  margin: .85rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+  max-width: 46rem;
+  display: grid;
+  gap: .45rem;
+  line-height: 1.7;
+}
+.legal-section a {
+  color: var(--clay);
+  text-decoration: underline;
+  text-underline-offset: .25rem;
+}
+html:lang(zh-Hant) .legal-title {
+  font-size: clamp(2.3rem, 4.8vw, 4.4rem);
+  line-height: 1.12;
+}
+
 :lang(zh-Hant) { --cjk: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
 html:lang(zh-Hant) body { font-family: "Plus Jakarta Sans", var(--cjk); }
 html:lang(zh-Hant) h1, html:lang(zh-Hant) h2, html:lang(zh-Hant) h3, html:lang(zh-Hant) h4 { font-family: Urbanist, var(--cjk); }

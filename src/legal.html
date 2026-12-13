@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f7f3">
+  <title>$page_title</title>
+  <meta name="description" content="$page_description">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inkoo Life">
+  <meta property="og:title" content="$page_title">
+  <meta property="og:description" content="$page_description">
+  <meta property="og:image" content="$origin/assets/social.jpg">
+  <meta property="og:locale" content="$oglocale">
+  <link rel="canonical" href="$canonical">
+  <link rel="alternate" hreflang="en" href="$en_canonical">
+  <link rel="alternate" hreflang="zh-Hant" href="$zh_canonical">
+  <link rel="alternate" hreflang="fr" href="$fr_canonical">
+  <link rel="alternate" hreflang="es" href="$es_canonical">
+  <link rel="alternate" hreflang="x-default" href="$en_canonical">
+  <link rel="icon" type="image/svg+xml" href="$base/assets/favicon.svg?v=4">
+  <link rel="apple-touch-icon" href="$base/assets/favicon.svg?v=4">
+  <link rel="preload" href="$base/assets/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="$base/style.css">
+  <script src="$base/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">$skip</a>
+  <header class="site-header">
+    <div class="reading-progress" aria-hidden="true"></div>
+    <div class="shell header-inner">
+      <nav class="nav nav-left" aria-label="$nav_main">
+        <a href="$home#collection">$nav_collection</a>
+        <a href="$home#technology">$nav_technology</a>
+        <a href="$home#spaces">$nav_spaces</a>
+      </nav>
+      <a class="brand" href="$home" aria-label="$home_label">
+        <img src="$base/assets/inkoo-life.svg" width="160" height="31" alt="Inkoo Life">
+      </a>
+      <nav class="nav nav-right" aria-label="$nav_more">
+        <a href="$home#film">$nav_film</a>
+        $lang_menu
+        <a class="nav-contact" href="#contact">$nav_contact</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary><span>$menu</span><i aria-hidden="true"></i></summary>
+        <nav class="mobile-nav" aria-label="$nav_main">
+          <a href="$home#collection">$nav_collection</a>
+          <a href="$home#technology">$nav_technology</a>
+          <a href="$home#spaces">$nav_spaces</a>
+          <a href="$home#film">$nav_film</a>
+          <a href="#contact">$nav_contact</a>
+          $mobile_lang_menu
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="legal-page shell" aria-labelledby="legal-title">
+      <header class="legal-head">
+        <p class="eyebrow">$legal_kicker</p>
+        <h1 class="legal-title" id="legal-title">$legal_heading</h1>
+        <p class="legal-meta">$legal_updated</p>
+        <p class="legal-intro">$legal_intro</p>
+      </header>
+
+      <div class="legal-body">
+        $legal_sections
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="shell">
+      <div class="footer-cta">
+        <div>
+          <p class="eyebrow">$nav_contact</p>
+          <h2>$contact_title</h2>
+          <p>$contact_body</p>
+        </div>
+        <div class="footer-actions">
+          <a class="button button-light" href="mailto:info@dovery.com?subject=Inkoo%20Life%20Inquiry">$email</a>
+          <a class="email-link" href="mailto:info@dovery.com">info@dovery.com</a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <a class="footer-brand" href="$home"><img src="$base/assets/inkoo-life-white.svg" width="160" height="31" alt="Inkoo Life"></a>
+        <nav aria-label="$nav_main">
+          <a href="$home#collection">$nav_collection</a>
+          <a href="$home#technology">$nav_technology</a>
+          <a href="$home#spaces">$nav_spaces</a>
+          <a href="./" aria-current="page">$nav_terms</a>
+          <a href="https://dovery.com/">Dovery</a>
+        </nav>
+      </div>
+      <div class="footer-small">
+        <span>© $current_year Inkoo Life · Dovery</span>
+        <a href="#top">$back_to_top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

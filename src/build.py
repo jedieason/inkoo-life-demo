@@ -116,11 +116,11 @@ def technology_details(words):
     return "\n".join(rows)
 
 
-def make_lang_menu(current_code, is_root, words):
-    prefix = "" if is_root else "../"
+def make_lang_menu(current_code, base, words, subpath=""):
+    prefix = "" if base == "." else f"{base}/"
     options = []
     for code, dict_data in LANGS:
-        href = f"{prefix}" if code == "en" else f"{prefix}{code}/"
+        href = f"{prefix}{subpath}" if code == "en" else f"{prefix}{code}/{subpath}"
         active = " is-active" if code == current_code else ""
         options.append(
             f'<a href="{href}" class="lang-item{active}" hreflang="{dict_data["lang"]}" lang="{dict_data["lang"]}">'
@@ -139,11 +139,11 @@ def make_lang_menu(current_code, is_root, words):
       </details>"""
 
 
-def make_mobile_lang_menu(current_code, is_root, words):
-    prefix = "" if is_root else "../"
+def make_mobile_lang_menu(current_code, base, words, subpath=""):
+    prefix = "" if base == "." else f"{base}/"
     buttons = []
     for code, dict_data in LANGS:
-        href = f"{prefix}" if code == "en" else f"{prefix}{code}/"
+        href = f"{prefix}{subpath}" if code == "en" else f"{prefix}{code}/{subpath}"
         active = " is-active" if code == current_code else ""
         buttons.append(
             f'<a href="{href}" class="mobile-lang-btn{active}" hreflang="{dict_data["lang"]}" lang="{dict_data["lang"]}">'
@@ -156,6 +156,18 @@ def make_mobile_lang_menu(current_code, is_root, words):
           {buttons_html}
         </div>
       </div>"""
+
+
+def legal_sections_html(sections):
+    blocks = []
+    for heading, body in sections:
+        blocks.append(
+            f"""<section class="legal-section">
+          <h2>{escape(heading)}</h2>
+          <p>{escape(body)}</p>
+        </section>"""
+        )
+    return "\n".join(blocks)
 
 
 def make_video_tracks(current_code, base):
@@ -191,8 +203,8 @@ def render_page(code, words):
         fr_canonical=f"{ORIGIN}/fr/",
         es_canonical=f"{ORIGIN}/es/",
         home="./" if is_root else "../",
-        lang_menu=make_lang_menu(code, is_root, words),
-        mobile_lang_menu=make_mobile_lang_menu(code, is_root, words),
+        lang_menu=make_lang_menu(code, base, words),
+        mobile_lang_menu=make_mobile_lang_menu(code, base, words),
         video_tracks=make_video_tracks(code, base),
 
         landscape_alt=escape(words["views"][0][1]),
@@ -211,8 +223,41 @@ def render_page(code, words):
     path.write_text(template.substitute(page), encoding="utf-8")
 
 
+def render_legal_page(code, words, slug="terms"):
+    is_root = (code == "en")
+    base = ".." if is_root else "../.."
+    subpath = f"{slug}/"
+    template = Template((SOURCE / "legal.html").read_text(encoding="utf-8"))
+    page = {
+        key: escape(value) for key, value in words.items() if isinstance(value, str)
+    }
+    page.update(
+        base=base,
+        origin=ORIGIN,
+        current_year=date.today().year,
+        page_title=escape(words[f"{slug}_title"]),
+        page_description=escape(words[f"{slug}_description"]),
+        legal_heading=escape(words[f"{slug}_heading"]),
+        legal_updated=escape(words[f"{slug}_updated"]),
+        legal_intro=escape(words[f"{slug}_intro"]),
+        legal_sections=legal_sections_html(words[f"{slug}_sections"]),
+        canonical=f"{ORIGIN}/{slug}/" if is_root else f"{ORIGIN}/{code}/{slug}/",
+        en_canonical=f"{ORIGIN}/{slug}/",
+        zh_canonical=f"{ORIGIN}/zh/{slug}/",
+        fr_canonical=f"{ORIGIN}/fr/{slug}/",
+        es_canonical=f"{ORIGIN}/es/{slug}/",
+        home="../",
+        lang_menu=make_lang_menu(code, base, words, subpath=subpath),
+        mobile_lang_menu=make_mobile_lang_menu(code, base, words, subpath=subpath),
+    )
+    path = DIST / slug / "index.html" if is_root else DIST / code / slug / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(template.substitute(page), encoding="utf-8")
+
+
 if __name__ == "__main__":
     for code, words in LANGS:
         render_page(code, words)
+        render_legal_page(code, words, slug="terms")
     for file in ("style.css", "site.js"):
         copyfile(SOURCE / file, DIST / file)

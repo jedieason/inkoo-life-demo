@@ -1,22 +1,24 @@
 document.documentElement.classList.add("has-js");
 
 const menu = document.querySelector(".mobile-menu");
-menu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menu.open = false;
-    const target = link.hash && document.querySelector(link.hash);
-    if (target) {
-      target.tabIndex = -1;
-      target.focus({ preventScroll: true });
+if (menu) {
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.open = false;
+      const target = link.hash && document.querySelector(link.hash);
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
+  menu.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
     }
   });
-});
-menu.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menu.open) {
-    menu.open = false;
-    menu.querySelector("summary").focus();
-  }
-});
+}
 
 const langMenu = document.querySelector(".lang-menu");
 if (langMenu) {
@@ -50,18 +52,20 @@ new ResizeObserver(queueProgress).observe(document.body);
 queueProgress();
 
 const navLinks = [...document.querySelectorAll(".header-inner nav a[href^='#']")];
-const sections = [...new Set(navLinks.map((link) => document.querySelector(link.hash)))];
-const sectionObserver = new IntersectionObserver(() => {
-  const active = sections.findLast((section) => section.getBoundingClientRect().top <= innerHeight * .42);
-  navLinks.forEach((link) => {
-    if (active && link.hash === `#${active.id}`) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-}, { rootMargin: "-41% 0px -58% 0px" });
-sections.forEach((section) => sectionObserver.observe(section));
+const sections = [...new Set(navLinks.map((link) => document.querySelector(link.hash)).filter(Boolean))];
+if (sections.length) {
+  const sectionObserver = new IntersectionObserver(() => {
+    const active = sections.findLast((section) => section.getBoundingClientRect().top <= innerHeight * .42);
+    navLinks.forEach((link) => {
+      if (active && link.hash === `#${active.id}`) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }, { rootMargin: "-41% 0px -58% 0px" });
+  sections.forEach((section) => sectionObserver.observe(section));
+}
 
 function openLinkedDetail() {
   const id = window.location.hash.slice(1);
@@ -107,7 +111,7 @@ filters.forEach((button) => {
 
 const sceneDialog = document.getElementById("scene-dialog");
 const filmDialog = document.getElementById("film-dialog");
-if (typeof sceneDialog.showModal === "function") {
+if (sceneDialog && typeof sceneDialog.showModal === "function") {
   const sceneTitle = sceneDialog.querySelector("h2");
   const sceneImage = sceneDialog.querySelector("img");
   const sceneDescription = sceneDialog.querySelector("p");
@@ -153,17 +157,19 @@ if (typeof sceneDialog.showModal === "function") {
   });
 
   const film = document.querySelector("[data-film]");
-  const video = filmDialog.querySelector("video");
-  film.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (!video.hasAttribute("src")) video.src = film.href;
-    filmDialog.showModal();
-    video.play().catch(() => { /* The native controls remain available. */ });
-  });
-  filmDialog.addEventListener("close", () => video.pause());
+  if (film && filmDialog) {
+    const video = filmDialog.querySelector("video");
+    film.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!video.hasAttribute("src")) video.src = film.href;
+      filmDialog.showModal();
+      video.play().catch(() => { /* The native controls remain available. */ });
+    });
+    filmDialog.addEventListener("close", () => video.pause());
+  }
 
-  [sceneDialog, filmDialog].forEach((dialog) => {
+  [sceneDialog, filmDialog].filter(Boolean).forEach((dialog) => {
     dialog.addEventListener("click", (event) => {
       if (event.target !== dialog) return;
       const bounds = dialog.getBoundingClientRect();
